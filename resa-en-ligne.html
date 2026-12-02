@@ -240,6 +240,23 @@
 
     .form-group textarea { resize: vertical; min-height: 90px; }
 
+    /* ── INFOS COMPLÉMENTAIRES → FICHE CONTACT (02/12/2026) ── */
+    .info-contact {
+      margin: 0.5rem 0 0.5rem;
+      padding: 0.85rem 1rem;
+      background: rgba(255,124,0,0.05);
+      border: 1px solid rgba(255,124,0,0.25);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+    .info-contact a {
+      color: var(--neon-cyan);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .info-contact a:hover { color: var(--neon-pink); }
+
     /* ── SECTIONS SPÉCIALES ── */
     .special-block {
       display: none;
@@ -743,10 +760,12 @@
         <span class="field-error" id="err-escape-min" style="margin-top:0.5rem;">Minimum 2 joueurs requis pour l'Escape Game VR.</span>
       </div>
 
-      <!-- Message libre -->
-      <div class="form-group">
-        <label for="message" id="message-label">Message / informations complémentaires</label>
-        <textarea id="message" name="message" placeholder="Précisions, demandes spéciales…"></textarea>
+      <!-- Informations complémentaires (02/12/2026) : la case « Message » a été
+           retirée ; les clients sont renvoyés vers la fiche contact ou le téléphone. -->
+      <div class="info-contact" id="info-contact">
+        ℹ️ Pour toutes informations complémentaires, veuillez utiliser la fiche contact :
+        <a href="https://www.gamezone-montauban.com/contact" target="_blank" rel="noopener">www.gamezone-montauban.com/contact</a>
+        ou le <a href="tel:0563037932">05.63.03.79.32</a>. Merci et à bientôt.
       </div>
 
       <button type="button" class="btn-submit" id="submit-btn" onclick="validateAndSubmit()">
@@ -1064,9 +1083,8 @@
     const ep = fd.get('evg_prenom');
     if (ep) parts.push(`EVG/EVJF: ${ep}`);
 
-    // Message
-    const msg = fd.get('message');
-    if (msg && msg.trim()) parts.push(`Note: ${msg.trim()}`);
+    // (02/12/2026) Plus de case « Message » : les informations complémentaires
+    // passent par la fiche contact du site ou par téléphone.
 
     return parts.length ? parts.join(' | ') : '';
   }
@@ -2546,7 +2564,7 @@
       anniv_prenom:'Anniv — Prénom', anniv_age:'Anniv — Âge',
       anniv_enfants79:'Anniv — Enf. 7-9', anniv_enfants1012:'Anniv — Enf. 10-12',
       anniv_ados1315:'Anniv — Ados 13-15', anniv_ados1618:'Anniv — Ados 16-18', anniv_adultes_nb:'Anniv — Adultes',
-      evg_prenom:'EVG — Prénom', message:'Message'
+      evg_prenom:'EVG — Prénom'
     };
     let rows = '';
     for (const [key, label] of Object.entries(labels)) {
@@ -2632,22 +2650,7 @@
     updateMultiSessionVisibility();
     updateActiviteOfferHint();
     updateAnniv3emePartieVisibility();
-
-    // Libellé du champ "message" adapté à l'activité : pour VR Zone et Escape
-    // Game VR, ce champ sert à indiquer le titre du jeu souhaité plutôt qu'un
-    // message libre générique.
-    const messageLabel = document.getElementById('message-label');
-    const messageInput = document.getElementById('message');
-    if (messageLabel) {
-      messageLabel.textContent = (isVR || isEscape)
-        ? 'Titre du jeu souhaité'
-        : 'Message / informations complémentaires';
-    }
-    if (messageInput) {
-      messageInput.placeholder = (isVR || isEscape)
-        ? 'ex : Zombie Outbreak, Alien Invasion…'
-        : 'Précisions, demandes spéciales…';
-    }
+    // (02/12/2026) Plus de case « Message » à adapter selon l'activité.
   }
 
   // ══════════════════════════════════════════════
